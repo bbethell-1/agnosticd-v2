@@ -2,11 +2,10 @@
 - name: Deploy workload {{ workload_item.name }} to clusters
   ansible.builtin.include_role:
     name: "{{ workload_item.name }}"
-    apply:
-      environment:
-        K8S_AUTH_HOST: "{{ _cluster_configs[_cluster_name].api_url }}"
-        K8S_AUTH_API_KEY: "{{ _cluster_configs[_cluster_name].api_token }}"
-        K8S_AUTH_VERIFY_SSL: false
+  environment:
+    K8S_AUTH_HOST: "{{ _cluster_configs[_cluster_name].api_url }}"
+    K8S_AUTH_API_KEY: "{{ _cluster_configs[_cluster_name].api_token }}"
+    K8S_AUTH_VERIFY_SSL: false
   loop: "{{ workload_item.clusters | default(['default']) }}"
   loop_control:
     loop_var: _cluster_name
