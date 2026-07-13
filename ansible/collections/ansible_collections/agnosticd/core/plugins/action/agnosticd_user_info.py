@@ -60,7 +60,7 @@ class ActionModule(ActionBase):
         msg = self._task.args.get('msg')
         body = self._task.args.get('body')
         data = self._task.args.get('data', {})
-        data_prefix = self._task.args.get('data_prefix')
+        data_prefix = self._task.args.get('data_prefix') or task_vars.get('agnosticd_user_info_data_prefix') or None
         user = self._task.args.get('user')
 
         if msg and body:
